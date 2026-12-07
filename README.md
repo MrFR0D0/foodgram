@@ -1,40 +1,41 @@
-
 [![Main Foodgram workflow](https://github.com/MrFR0D0/foodgram/actions/workflows/main.yml/badge.svg)](https://github.com/MrFR0D0/foodgram/actions/workflows/main.yml)
 
-# Проект Foodgram: Платформа для ваших рецептов
+# Foodgram: A Platform for Your Recipes
 
-**Foodgram** — это полноценный веб-сервис, который позволяет пользователям публиковать свои кулинарные рецепты, подписываться на других авторов, добавлять рецепты в избранное и формировать список покупок на основе выбранных блюд.
+🇬🇧 English · [🇷🇺 Русский](README.ru.md)
 
-> **Примечание:**
-> Если вы не хотите разворачивать проект локально, вы можете ознакомиться с его статической версией, размещенной на GitHub Pages:
-> 
-> **[Посмотреть статическую версию Foodgram](https://mrfr0d0.github.io/foodgram/)**
+**Foodgram** is a full-featured web service where users publish their recipes, follow other authors, add recipes to favorites and build a shopping list from the dishes they have chosen.
 
----
-
-## 🚀 Ключевые возможности
-
-- **Создание и публикация рецептов:** Удобный интерфейс для добавления рецептов с ингредиентами, тегами и временем приготовления.
-- **Подписки:** Следите за любимыми авторами и получайте их новые рецепты в своей ленте.
-- **Список покупок:** Автоматически формируйте список необходимых продуктов для приготовления одного или нескольких блюд. Список можно скачать в формате `.txt`.
-- **Избранное:** Сохраняйте понравившиеся рецепты, чтобы они всегда были под рукой.
-- **Продвинутая фильтрация:** Ищите рецепты по автору, тегам и другим параметрам.
+> **Note:**
+> If you don't want to run the project locally, you can explore its static version hosted on GitHub Pages:
+>
+> **[View the static version of Foodgram](https://mrfr0d0.github.io/foodgram/)**
 
 ---
 
-## 🛠️ Технологии
+## 🚀 Key Features
 
-| Категория | Технология |
+- **Creating and publishing recipes:** a convenient interface for adding recipes with ingredients, tags and cooking time.
+- **Subscriptions:** follow your favorite authors and get their new recipes in your feed.
+- **Shopping list:** automatically build a list of the products needed to cook one or several dishes. The list can be downloaded as a `.txt` file.
+- **Favorites:** save the recipes you like so they are always at hand.
+- **Advanced filtering:** search recipes by author, tags and other parameters.
+
+---
+
+## 🛠️ Technologies
+
+| Category | Technology |
 |---|---|
-| **Бэкенд** | Python, Django, Django REST Framework, Gunicorn |
-| **Фронтенд** | JavaScript, React |
-| **База данных** | PostgreSQL |
-| **Инфраструктура** | Docker, Docker Compose, Nginx |
+| **Backend** | Python, Django, Django REST Framework, Gunicorn |
+| **Frontend** | JavaScript, React |
+| **Database** | PostgreSQL |
+| **Infrastructure** | Docker, Docker Compose, Nginx |
 | **CI/CD** | GitHub Actions |
 
 ---
 
-## 🏛️ Архитектура проекта
+## 🏛️ Project Architecture
 
 ```mermaid
 graph TD
@@ -88,29 +89,29 @@ graph TD
 
 ---
 
-## ⚙️ Локальная разработка
+## ⚙️ Local Development
 
-Эти шаги помогут вам запустить проект на вашем локальном компьютере для разработки и тестирования.
+These steps will help you run the project on your local machine for development and testing.
 
-### 1. Клонирование проекта
+### 1. Clone the project
 
 ```bash
 git clone git@github.com:MrFR0D0/foodgram.git
 cd foodgram
 ```
 
-### 2. Создание файла `.env`
+### 2. Create the `.env` file
 
-В корневой директории проекта создайте файл `.env` и заполните его по следующему шаблону. Для локального запуска достаточно указать `SECRET_KEY`.
+In the project root, create a `.env` file and fill it in using the template below. For a local run, setting `SECRET_KEY` is enough.
 
 ```env
-# Настройки Django
-SECRET_KEY='ваш_секретный_ключ'
+# Django settings
+SECRET_KEY='your_secret_key'
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
 CSRF_TRUSTED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
 
-# Настройки базы данных PostgreSQL
+# PostgreSQL settings
 POSTGRES_DB=foodgram
 POSTGRES_USER=foodgram_user
 POSTGRES_PASSWORD=foodgram_password
@@ -118,63 +119,63 @@ DB_HOST=db
 DB_PORT=5432
 ```
 
-### 3. Запуск с помощью Docker Compose
+### 3. Run with Docker Compose
 
-Эта команда соберет все необходимые образы и запустит контейнеры для бэкенда, фронтенда, базы данных и веб-сервера.
+This command builds all the required images and starts the containers for the backend, frontend, database and web server.
 
 ```bash
-docker-compose -f ./infra/docker-compose.yml -p foodgram up --build  
+docker-compose -f ./infra/docker-compose.yml -p foodgram up --build
 ```
 
-После успешного запуска проект будет доступен по адресу [http://localhost:8000/](http://localhost:8000/).
+Once started, the project is available at [http://localhost:8000/](http://localhost:8000/).
 
 ---
 
-## 🚀 Автоматическое развертывание (CI/CD)
+## 🚀 Automated Deployment (CI/CD)
 
-Процесс развертывания проекта на удаленном сервере полностью автоматизирован с помощью **GitHub Actions**. Воркфлоу активируется при каждом пуше в ветку `main`.
+The deployment pipeline is automated with **GitHub Actions**. The workflow runs on every push: the code is checked on any branch, while images are built and deployed only from the `main` branch.
 
-### Как это работает?
+### How it works
 
-1.  **Тестирование:** Запускаются тесты с помощью `ruff`.
-2.  **Сборка и публикация образов:** Проект собирает Docker-образы для бэкенда, фронтенда и Nginx-шлюза, после чего загружает их на Docker Hub.
-3.  **Деплой на сервер:**
-    -   GitHub Actions подключается к серверу по SSH.
-    -   На сервер копируется файл `infra/docker-compose.production.yml`.
-    -   Создается и копируется файл `.env` из секрета, хранящегося в GitHub.
-    -   С помощью `docker-compose` останавливаются старые контейнеры, загружаются свежие образы из Docker Hub и запускается проект.
-4.  **Уведомление:** После успешного развертывания отправляется сообщение в Telegram.
+1.  **Code check:** the code is linted with `ruff`.
+2.  **Building and publishing images:** Docker images for the backend, frontend and Nginx gateway are built and pushed to Docker Hub.
+3.  **Deployment to the server** *(currently disabled: the production server has been shut down, and a static version is available on GitHub Pages)*:
+    -   GitHub Actions connects to the server over SSH.
+    -   The `infra/docker-compose.production.yml` file is copied to the server.
+    -   A `.env` file is created from a secret stored in GitHub and copied to the server.
+    -   `docker compose` stops the old containers, pulls the fresh images from Docker Hub and starts the project.
+4.  **Notification:** after a successful deployment, a message is sent to Telegram *(disabled together with the deployment step)*.
 
-### Настройка для развертывания
+### Deployment setup
 
-Для автоматического развертывания вам необходимо настроить **Secrets** в вашем репозитории на GitHub. Перейдите в `Settings` > `Secrets and variables` > `Actions` и добавьте следующие секреты:
+For automated deployment, configure **Secrets** in your GitHub repository. Go to `Settings` > `Secrets and variables` > `Actions` and add the following secrets:
 
-| Секрет | Описание | Пример |
+| Secret | Description | Example |
 |---|---|---|
-| `DOCKER_USERNAME` | Ваш логин на Docker Hub. | `myusername` |
-| `DOCKER_PASSWORD` | Пароль или токен доступа от Docker Hub. | `dckr_pat_...` |
-| `HOST` | IP-адрес или домен вашего сервера. | `123.45.67.89` |
-| `USER` | Имя пользователя для подключения по SSH. | `ubuntu` |
-| `SSH_KEY` | Приватный SSH-ключ для доступа к серверу. | `-----BEGIN OPENSSH PRIVATE KEY-----...` |
-| `SSH_PASSPHRASE` | (Опционально) Парольная фраза для вашего SSH-ключа. | `your_passphrase` |
-| `DOT_ENV` | **Полное содержимое** вашего `.env` файла для продакшена. | `SECRET_KEY=...` `POSTGRES_PASSWORD=...` |
-| `TELEGRAM_TO` | ID вашего чата или пользователя в Telegram. | `123456789` |
-| `TELEGRAM_TOKEN` | Токен вашего Telegram-бота. | `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11` |
+| `DOCKER_USERNAME` | Your Docker Hub username. | `myusername` |
+| `DOCKER_PASSWORD` | Docker Hub password or access token. | `dckr_pat_...` |
+| `HOST` | IP address or domain of your server. | `123.45.67.89` |
+| `USER` | Username for the SSH connection. | `ubuntu` |
+| `SSH_KEY` | Private SSH key for access to the server. | `-----BEGIN OPENSSH PRIVATE KEY-----...` |
+| `SSH_PASSPHRASE` | (Optional) Passphrase for your SSH key. | `your_passphrase` |
+| `DOT_ENV` | **The full contents** of your production `.env` file. | `SECRET_KEY=...` `POSTGRES_PASSWORD=...` |
+| `TELEGRAM_TO` | ID of your Telegram chat or user. | `123456789` |
+| `TELEGRAM_TOKEN` | Your Telegram bot token. | `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11` |
 
-После настройки этих секретов любой пуш в ветку `main` будет автоматически запускать процесс развертывания.
+Once these secrets are set (and the deployment steps are enabled again), every push to the `main` branch automatically starts the deployment.
 
 ---
 
-## 📚 API Документация
+## 📚 API Documentation
 
-После запуска проекта документация API будет доступна по адресу:
+Once the project is running, the API documentation is available at:
 
 - [http://localhost:8000/api/docs/](http://localhost:8000/api/docs/)
 
 ---
 
-## 👨‍💻 Автор
+## 👨‍💻 Author
 
-**Дмитрий Николаев**
+**Dmitrii Nikolaev**
 
 - GitHub: [@MrFR0D0](https://github.com/MrFR0D0)
