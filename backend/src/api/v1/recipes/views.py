@@ -65,6 +65,7 @@ class RecipesViewSet(viewsets.ModelViewSet):
         "tags", "recipe_ingredients__ingredient"
     )
     serializer_class = RecipeSerializer
+    lookup_value_regex = r"\d+"
     permission_classes = (IsAuthenticatedOrReadOnly, AuthorOrReadOnly)
     filter_backends = (DjangoFilterBackend,)
     filterset_class = RecipeFilter
@@ -228,8 +229,7 @@ class RecipesViewSet(viewsets.ModelViewSet):
         )
 
 
-def short_url(request, short_link):
-    """Редирект с короткой ссылки."""
-    link = request.build_absolute_uri()
-    recipe = get_object_or_404(Recipe, short_link=link)
-    return redirect("api:recipe-detail", pk=recipe.id)
+def short_url(request, pk):
+    """Редирект с короткой ссылки на страницу рецепта."""
+    recipe = get_object_or_404(Recipe, pk=pk)
+    return redirect(f"/recipes/{recipe.pk}")

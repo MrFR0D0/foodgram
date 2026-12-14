@@ -117,6 +117,9 @@ POSTGRES_USER=foodgram_user
 POSTGRES_PASSWORD=foodgram_password
 DB_HOST=db
 DB_PORT=5432
+
+# Пароль администратора admin@admin.com (пусто: админ не создается)
+DJANGO_SUPERUSER_PASSWORD=
 ```
 
 ### 3. Запуск с помощью Docker Compose

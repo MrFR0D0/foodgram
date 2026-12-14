@@ -4,10 +4,10 @@ from django.http import Http404
 from djoser.views import UserViewSet
 from rest_framework import status
 from rest_framework.decorators import action
-from rest_framework.pagination import LimitOffsetPagination
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from api.v1.pagination import CustomPagination
 from api.v1.permissions import AnonimOrAuthenticatedReadOnly
 from api.v1.users.serializers import (
     CustomUserSerializer,
@@ -26,6 +26,8 @@ class CustomUserViewSet(UserViewSet):
     queryset = User.objects.all()
     serializer_class = CustomUserSerializer
     permission_classes = (AnonimOrAuthenticatedReadOnly,)
+    pagination_class = CustomPagination
+    lookup_value_regex = r"\d+"
 
     @action(
         detail=False,
@@ -124,17 +126,16 @@ class CustomUserViewSet(UserViewSet):
         Возвращает авторов контента, на которых подписан
         текущий пользователь.
         """
-        authors = User.objects.filter(followed__user=request.user).annotate(
-            recipes_count=Count("recipes")
+        authors = (
+            User.objects.filter(followed__user=request.user)
+            .annotate(recipes_count=Count("recipes"))
+            .order_by("username")
         )
-        paginator = LimitOffsetPagination()
-        result_pages = paginator.paginate_queryset(
-            queryset=authors, request=request
-        )
+        result_pages = self.paginate_queryset(authors)
         serializer = FollowShowSerializer(
             result_pages, context={"request": request}, many=True
         )
-        return paginator.get_paginated_response(serializer.data)
+        return self.get_paginated_response(serializer.data)
 
     def get_serializer_class(self):
         """Определение сериализатора."""
@@ -160,10 +161,3 @@ class CustomUserViewSet(UserViewSet):
             return Response(serializer.data, status=status.HTTP_200_OK)
         user.avatar.delete(save=True)
         return Response(status=status.HTTP_204_NO_CONTENT)
-
-    @action(detail=True, methods=["get"], permission_classes=[AllowAny])
-    def profile(self, request, pk=None):
-        """Получение профиля пользоватеоя."""
-        user = self.get_object()
-        serializer = CustomUserSerializer(user)
-        return Response(serializer.data)

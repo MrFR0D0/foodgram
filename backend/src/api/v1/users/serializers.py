@@ -65,7 +65,7 @@ class CustomUserSerializer(UserSerializer):
         request = self.context.get("request")
         if request is None or request.user.is_anonymous:
             return False
-        return object.follower.filter(user=request.user).exists()
+        return object.followed.filter(user=request.user).exists()
 
 
 class UserAvatarSerializer(UserSerializer):

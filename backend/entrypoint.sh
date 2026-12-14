@@ -1,7 +1,6 @@
 #!/bin/sh
 
 echo "\nПрименение миграций БД...\n"
-python manage.py makemigrations
 python manage.py migrate
 echo "\nМиграция БД завершена."
 

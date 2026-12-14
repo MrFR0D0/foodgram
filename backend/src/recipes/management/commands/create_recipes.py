@@ -12,6 +12,30 @@ from recipes.models import Ingredient, Recipe, RecipeIngredient, Tag
 
 User = get_user_model()
 
+# Единица из recipes.csv -> (единица справочника, множитель)
+UNITS = {
+    "гр": ("г", 1),
+    "кг": ("г", 1000),
+    "л": ("мл", 1000),
+    "стол.л.": ("ст. л.", 1),
+    "чайн.л.": ("ч. л.", 1),
+    "десерт.л.": ("дес. л.", 1),
+    "стак.": ("стакан", 1),
+    "зубч.": ("зубчик", 1),
+    "пак.": ("пакет", 1),
+}
+
+
+def parse_amount(raw):
+    """Разбирает строку вида '1.5 л' в целое количество и единицу."""
+    match = re.match(r"([\d.,]+)\s*(.*)", raw)
+    if not match:
+        return 1, raw
+    number, unit = match.groups()
+    unit, factor = UNITS.get(unit, (unit, 1))
+    value = float(number.replace(",", ".")) * factor
+    return max(1, int(value + 0.5)), unit
+
 
 class Command(BaseCommand):
     """Создает рецепты из CSV-файла, назначая случайных авторов."""
@@ -119,41 +143,24 @@ class Command(BaseCommand):
                             r", (?=[А-ЯЁ])", ingredients_str
                         )
                         for entry in ingredient_entries:
-                            parts = [p.strip() for p in entry.split("-", 1)]
+                            parts = [
+                                p.strip() for p in entry.rsplit("- ", 1)
+                            ]
                             if len(parts) < 2:
                                 continue
 
-                            ing_name_raw, amount_raw = parts
-                            ing_name = ing_name_raw.lower()
-
-                            amount_match = re.match(r"([\d.,/]+)", amount_raw)
-                            amount = (
-                                int(
-                                    float(
-                                        amount_match.group(1).replace(",", ".")
-                                    )
+                            amount, unit = parse_amount(parts[1])
+                            ingredient_obj, _ = (
+                                Ingredient.objects.get_or_create(
+                                    name=parts[0].lower(),
+                                    measurement_unit=unit,
                                 )
-                                if amount_match
-                                else 1
                             )
-
-                            # Ищем ингредиент в БД
-                            ingredient_obj = Ingredient.objects.filter(
-                                name__istartswith=ing_name
-                            ).first()
-                            if ingredient_obj:
-                                RecipeIngredient.objects.create(
-                                    recipe=recipe,
-                                    ingredient=ingredient_obj,
-                                    amount=amount,
-                                )
-                            else:
-                                self.stdout.write(
-                                    self.style.WARNING(
-                                        f"Ингредиент '{ing_name}' \
-                                            не найден. Пропускаю."
-                                    )
-                                )
+                            RecipeIngredient.objects.get_or_create(
+                                recipe=recipe,
+                                ingredient=ingredient_obj,
+                                defaults={"amount": amount},
+                            )
 
                         created_count += 1
                         # self.stdout.write(self.style.SUCCESS(f"Рецепт \

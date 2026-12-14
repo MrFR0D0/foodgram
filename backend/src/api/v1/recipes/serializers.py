@@ -200,7 +200,7 @@ class RecipeSerializer(serializers.ModelSerializer):
 
     def to_representation(self, recipe):
         """Определяет какой сериализатор будет использоваться для чтения."""
-        serializer = RecipeGETSerializer(recipe)
+        serializer = RecipeGETSerializer(recipe, context=self.context)
         return serializer.data
 
 

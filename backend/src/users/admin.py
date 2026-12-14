@@ -27,7 +27,7 @@ class UserAdmin(UserAdmin):
     @admin.display(description="Подписчики")
     def get_subscribers(self, object):
         """Подсчет количества подписчиков."""
-        return object.follower.count()
+        return object.followed.count()
 
 
 @admin.register(Follow)

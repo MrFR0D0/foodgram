@@ -15,18 +15,10 @@ class IngredientFilter(django_filters.FilterSet):
         fields = ["name"]
 
 
-class MultipleValueFilter(
-    django_filters.BaseInFilter, django_filters.CharFilter
-):
-    """Фильтр для множественных значений."""
-
-    pass
-
-
 class RecipeFilter(django_filters.FilterSet):
     """Фильтр для рецептов."""
 
-    tags = MultipleValueFilter(field_name="tags__slug", lookup_expr="in")
+    tags = django_filters.CharFilter(method="filter_tags")
     is_favorited = django_filters.NumberFilter(method="get_is_favorited")
     is_in_shopping_cart = django_filters.NumberFilter(
         method="get_is_in_shopping_cart"
@@ -36,6 +28,18 @@ class RecipeFilter(django_filters.FilterSet):
     class Meta:
         model = Recipe
         fields = ("tags", "author", "is_favorited", "is_in_shopping_cart")
+
+    def filter_tags(self, queryset, name, value):
+        """Фильтрация по тегам: ?tags=a&tags=b или ?tags=a,b."""
+        slugs = [
+            slug
+            for item in self.data.getlist(name)
+            for slug in item.split(",")
+            if slug
+        ]
+        if not slugs:
+            return queryset
+        return queryset.filter(tags__slug__in=slugs).distinct()
 
     def get_is_favorited(self, queryset, name, value):
         """Фильтрация избранных рецептов."""

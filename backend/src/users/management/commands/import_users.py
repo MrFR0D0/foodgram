@@ -54,19 +54,23 @@ class Command(BaseCommand):
                 self.style.ERROR(f"Файл не найден: {users_file_path}!")
             )
 
-        # self.stdout.write("\nПроверяю наличие суперпользователя...")
-        if not User.objects.filter(username="admin").exists():
-            User.objects.create_superuser("admin", "admin@admin.com", "admin")
-            self.stdout.write(
-                self.style.SUCCESS(
-                    "Суперпользователь для администрирования - \
-                        email: admin@admin.com пароль: admin"
-                )
-            )
-        else:
+        self._create_superuser()
+
+    def _create_superuser(self):
+        """Создает админа, только если пароль задан в окружении."""
+        password = os.getenv("DJANGO_SUPERUSER_PASSWORD")
+        if not password:
             self.stdout.write(
                 self.style.WARNING(
-                    "Суперпользователь для администрирования - \
-                        email: admin@admin.com пароль: admin"
+                    "DJANGO_SUPERUSER_PASSWORD не задан, "
+                    "суперпользователь не создан."
                 )
+            )
+            return
+        if not User.objects.filter(username="admin").exists():
+            User.objects.create_superuser(
+                "admin", "admin@admin.com", password
+            )
+            self.stdout.write(
+                self.style.SUCCESS("Создан суперпользователь admin@admin.com")
             )
