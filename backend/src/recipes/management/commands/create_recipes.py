@@ -26,6 +26,18 @@ UNITS = {
 }
 
 
+# Единица времени из recipes.csv -> количество минут
+TIME_UNITS = {"д": 24 * 60, "ч": 60, "мин": 1}
+
+
+def parse_cooking_time(raw):
+    """Переводит строку вида '1 д 2 ч 30 мин' в минуты."""
+    return sum(
+        int(number) * TIME_UNITS[unit]
+        for number, unit in re.findall(r"(\d+)\s*(мин|ч|д)", raw)
+    )
+
+
 def parse_amount(raw):
     """Разбирает строку вида '1.5 л' в целое количество и единицу."""
     match = re.match(r"([\d.,]+)\s*(.*)", raw)
@@ -85,13 +97,8 @@ class Command(BaseCommand):
 
                     # --- Создание рецепта ---
                     try:
-                        # Извлекаем только число из времени приготовления
-                        cook_time_str = row.get("cook_time", "0")
-                        cook_time_match = re.search(r"\d+", cook_time_str)
-                        cooking_time = (
-                            int(cook_time_match.group(0))
-                            if cook_time_match
-                            else 0
+                        cooking_time = parse_cooking_time(
+                            row.get("cook_time", "")
                         )
 
                         # Создаем рецепт без изображения

@@ -76,7 +76,7 @@ class Recipe(models.Model):
     text = models.TextField(
         verbose_name="Описание", help_text="Опишите процесс приготовления"
     )
-    cooking_time = models.PositiveSmallIntegerField(
+    cooking_time = models.PositiveIntegerField(
         verbose_name="Время приготовления (в минутах)",
         validators=[
             MinValueValidator(
