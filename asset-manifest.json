@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/foodgram/static/css/main.e95471f4.css",
-    "main.js": "/foodgram/static/js/main.184f6d87.js",
+    "main.js": "/foodgram/static/js/main.50caee5f.js",
     "static/js/787.7827c030.chunk.js": "/foodgram/static/js/787.7827c030.chunk.js",
     "static/media/home-screen-bg.jpg": "/foodgram/static/media/home-screen-bg.cd97ca0fb90cc7ca40fb.jpg",
     "static/media/SF-Pro-Display-Semibold.otf": "/foodgram/static/media/SF-Pro-Display-Semibold.037dc63930459813f575.otf",
@@ -31,11 +31,11 @@
     "static/media/userpic-icon.jpg": "/foodgram/static/media/userpic-icon.2e3faa821bb5398be2c6.jpg",
     "index.html": "/foodgram/index.html",
     "main.e95471f4.css.map": "/foodgram/static/css/main.e95471f4.css.map",
-    "main.184f6d87.js.map": "/foodgram/static/js/main.184f6d87.js.map",
+    "main.50caee5f.js.map": "/foodgram/static/js/main.50caee5f.js.map",
     "787.7827c030.chunk.js.map": "/foodgram/static/js/787.7827c030.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.e95471f4.css",
-    "static/js/main.184f6d87.js"
+    "static/js/main.50caee5f.js"
   ]
 }
