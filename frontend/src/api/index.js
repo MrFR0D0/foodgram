@@ -32,7 +32,7 @@ class Api {
   // Mocked authentication methods
   signin({ email, password }) {
     console.log('signin called, but is disabled in static mode.');
-    return Promise.reject({ error: 'Authentication is disabled.' });
+    return Promise.reject({ error: 'Это демо-версия: вход отключён.' });
   }
 
   signout() {
@@ -42,7 +42,7 @@ class Api {
 
   signup({ email, password, username, first_name, last_name }) {
     console.log('signup called, but is disabled in static mode.');
-    return Promise.reject({ error: 'Registration is disabled.' });
+    return Promise.reject({ error: 'Это демо-версия: регистрация отключена.' });
   }
 
   getUserData() {
@@ -53,6 +53,10 @@ class Api {
   changePassword({ current_password, new_password }) {
     console.log('changePassword called, but is disabled in static mode.');
     return Promise.reject({ error: 'Password change is disabled.' });
+  }
+
+  resetPassword() {
+    return Promise.reject({ error: 'Это демо-версия: сброс пароля отключён.' });
   }
 
   // Recipes
@@ -130,7 +134,10 @@ class Api {
   updateRecipe(args) { return Promise.reject({ error: 'Action disabled' }) }
   addToFavorites(args) { return Promise.reject({ error: 'Action disabled' }) }
   removeFromFavorites(args) { return Promise.reject({ error: 'Action disabled' }) }
-  copyRecipeLink(args) { return Promise.reject({ error: 'Action disabled' }) }
+  copyRecipeLink({ id }) {
+    const { origin, pathname } = window.location;
+    return Promise.resolve({ 'short-link': `${origin}${pathname}#/recipes/${id}` });
+  }
   getSubscriptions(args) { return Promise.resolve({ results: [] }) } // Return empty for lists
   deleteSubscriptions(args) { return Promise.reject({ error: 'Action disabled' }) }
   subscribe(args) { return Promise.reject({ error: 'Action disabled' }) }
